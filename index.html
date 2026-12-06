@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наркология — тесты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: calm, clinical, encouraging — a study companion for a doctor.
+   IDEA: an exam answer sheet; every question is a cell on the sheet.
+   PICTURE: the "карта вопросов" — 1004 tiny cells coloured by your history.
+   COLOUR and TYPE: deep ink blue ground band, white cards, teal right / coral wrong; Golos Text.
+   LAYOUT: one narrow column, thumb-reachable buttons, sticky action bar on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f7,#0b1424);--card:light-dark(#fff,#13203a);--ink:light-dark(#0f1d36,#e8eef8);
+--mute:light-dark(#5b6a82,#9aa9c2);--line:light-dark(#d9e1ec,#243557);--band:light-dark(#12305e,#0e2248);
+--acc:light-dark(#1f5fd1,#7aa7ff);--ok:light-dark(#0f8a6a,#3fd0a5);--okbg:light-dark(#e2f6ef,#0f3a31);
+--bad:light-dark(#d2453b,#ff7a6e);--badbg:light-dark(#fde9e7,#43201f);--none:light-dark(#dfe5ee,#1f2d4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+.top{background:var(--band);color:#fff;padding:20px max(4vw,16px) 56px}
+.top h1{margin:0;font-size:clamp(26px,6vw,36px);line-height:1.1;font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;color:#b9c8e6;font-size:15px}
+main{max-width:680px;margin:-40px auto 0;padding:0 12px 40px}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px #0002,0 8px 24px -12px #0003}
+h2{font-size:19px;margin:0 0 12px;font-weight:700}
+.lbl{font-size:14px;color:var(--mute);margin:0 0 6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>label{flex:1 1 120px}
+input[type=number]{width:100%;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:transparent;min-height:48px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tog{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer;font-size:16px}
+.tog input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.tog small{display:block;color:var(--mute);font-size:13px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;min-height:52px;font-size:17px;font-weight:600;cursor:pointer;background:var(--acc);color:#fff}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.warn{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi b{display:block;font-size:clamp(22px,6vw,30px);line-height:1.1;font-weight:800}
+.kpi span{font-size:13px;color:var(--mute)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:2px}
+.map i{aspect-ratio:1;border-radius:2px;background:var(--none)}
+.map i.r{background:var(--ok)}.map i.w{background:var(--bad)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.hist{list-style:none;margin:0;padding:0;font-size:15px}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.hist li span:last-child{white-space:nowrap;font-weight:600}
+/* quiz */
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:#c9d6ef;margin-top:10px}
+.prog{height:6px;border-radius:3px;background:#ffffff2a;margin-top:10px;overflow:hidden}
+.prog div{height:100%;background:#7fe3c4;transition:width .3s}
+.qnum{font-size:13px;color:var(--mute);margin-bottom:6px}
+.qtext{font-size:19px;line-height:1.4;font-weight:600;margin:0 0 16px}
+.multi{font-size:13px;color:var(--acc);font-weight:600;margin:-8px 0 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:transparent;border-radius:14px;padding:13px 14px;margin-bottom:10px;min-height:52px;cursor:pointer;font-size:16px;line-height:1.4}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.opt.sel{border-color:var(--acc)}.opt.sel .k{background:var(--acc);border-color:var(--acc);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default;color:inherit}
+.verdict{border-radius:12px;padding:10px 14px;font-weight:600;margin:4px 0 12px}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.no{background:var(--badbg);color:var(--bad)}
+.bar{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.link{background:none;border:0;color:#c9d6ef;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:40px;font-size:14px}
+/* result */
+.big{font-size:clamp(48px,16vw,72px);font-weight:800;line-height:1}
+.meter{height:12px;border-radius:6px;background:var(--badbg);overflow:hidden;margin:14px 0 6px}
+.meter div{height:100%;background:var(--ok)}
+.mist{border-top:1px solid var(--line);padding:12px 0}
+.mist p{margin:0 0 6px}
+.mist .y{color:var(--bad)}.mist .c{color:var(--ok);font-weight:600}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.modal .card{max-width:420px;width:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.prog div{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Наркология — тесты</h1>
+  <p id="sub">Загружаю вопросы…</p>
+  <div id="qhead" hidden>
+    <div class="qbar"><span id="qpos"></span><span id="qscore"></span><button class="link" id="stop">Завершить</button></div>
+    <div class="prog"><div id="qprog"></div></div>
+  </div>
+</header>
+<main>
+  <!-- SETUP -->
+  <section id="setup" hidden>
+    <div class="card" id="resume" hidden>
+      <h2>Незаконченный тест</h2>
+      <p class="note" id="resumeTxt" style="margin:0 0 12px"></p>
+      <div class="row"><button class="btn" id="resumeGo" style="flex:1">Продолжить</button><button class="btn sec" id="resumeDrop" style="flex:1">Сбросить</button></div>
+    </div>
+    <div class="card">
+      <h2>Новый тест</h2>
+      <p class="lbl">Диапазон вопросов</p>
+      <div class="row">
+        <label><span class="lbl">с №</span><input type="number" id="from" inputmode="numeric" min="1"></label>
+        <label><span class="lbl">по №</span><input type="number" id="to" inputmode="numeric" min="1"></label>
+      </div>
+      <div class="chips" id="ranges"></div>
+      <p class="lbl" style="margin-top:18px">Сколько вопросов</p>
+      <input type="number" id="count" inputmode="numeric" min="1">
+      <div class="chips" id="counts"></div>
+      <div style="margin-top:14px">
+        <label class="tog"><input type="checkbox" id="shuf" checked><span>Вперемешку<small>Иначе — по порядку номеров</small></span></label>
+        <label class="tog"><input type="checkbox" id="shufo" checked><span>Перемешивать варианты ответов</span></label>
+        <label class="tog"><input type="checkbox" id="onlyBad"><span>Только где ошибалась<small>Вопросы, на которые последний ответ был неверным</small></span></label>
+      </div>
+      <p class="note" id="avail"></p>
+      <div style="margin-top:14px"><button class="btn" id="go">Начать</button></div>
+    </div>
+    <div class="card">
+      <h2>Общая статистика</h2>
+      <div class="kpis">
+        <div class="kpi"><b id="kDone">0</b><span id="kDoneL">пройдено</span></div>
+        <div class="kpi"><b id="kRight" style="color:var(--ok)">0</b><span>знаю (последний ответ верный)</span></div>
+        <div class="kpi"><b id="kAcc">—</b><span>точность всех ответов</span></div>
+      </div>
+      <p class="lbl">Карта вопросов</p>
+      <div class="map" id="map"></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>верно</span><span><i style="background:var(--bad)"></i>ошибка</span><span><i style="background:var(--none)"></i>ещё не было</span></div>
+      <div id="histWrap" hidden><p class="lbl" style="margin-top:18px">Последние тесты</p><ul class="hist" id="hist"></ul></div>
+      <div style="margin-top:16px"><button class="btn sec" id="reset">Сбросить статистику</button></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" hidden>
+    <div class="card">
+      <div class="qnum" id="qn"></div>
+      <p class="qtext" id="qt"></p>
+      <p class="multi" id="qm" hidden>Несколько правильных ответов — отметь все и нажми «Проверить»</p>
+      <div id="opts"></div>
+      <div class="verdict" id="verdict" hidden></div>
+    </div>
+    <div class="bar"><button class="btn" id="next" hidden></button></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" hidden>
+    <div class="card">
+      <h2>Результат</h2>
+      <div class="big" id="rPct"></div>
+      <div class="meter"><div id="rMeter"></div></div>
+      <p class="note" id="rTxt" style="margin:0"></p>
+    </div>
+    <div class="card" id="rMistWrap">
+      <h2 id="rMistH">Ошибки</h2>
+      <div id="rMist"></div>
+    </div>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="retry" style="flex:1">Прорешать ошибки</button></div>
+    <button class="btn sec" id="home">К настройкам</button>
+  </section>
+</main>
+
+<div class="modal" id="modal"><div class="card"><h2 id="mT"></h2><p class="note" id="mB" style="margin:0 0 16px"></p>
+<div class="row"><button class="btn sec" id="mNo" style="flex:1">Отмена</button><button class="btn" id="mYes" style="flex:1">Да</button></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KS='narko_stats_v1',KH='narko_hist_v1',KR='narko_run_v1',KP='narko_prefs_v1';
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let Q=[],byN={},minN=1,maxN=1;
+let stats=load(KS,{}); // n -> [right,wrong,last]
+let hist=load(KH,[]);
+let run=null;
+const L='ABCDEFGHI';
+
+function show(v){for(const s of['setup','quiz','result'])$(s).hidden=s!==v;$('qhead').hidden=v!=='quiz';$('sub').hidden=v==='quiz';window.scrollTo(0,0)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c}
+
+function confirmBox(t,b,yes){$('mT').textContent=t;$('mB').textContent=b;$('modal').classList.add('on');
+  $('mYes').onclick=()=>{$('modal').classList.remove('on');yes()};$('mNo').onclick=()=>$('modal').classList.remove('on')}
+
+/* ---------- setup ---------- */
+function pool(){
+  let f=+$('from').value||minN,t=+$('to').value||maxN;if(f>t)[f,t]=[t,f];
+  let p=Q.filter(q=>q.n>=f&&q.n<=t);
+  if($('onlyBad').checked)p=p.filter(q=>stats[q.n]&&stats[q.n][2]===0);
+  return p;
+}
+function updAvail(){
+  const p=pool().length,c=+$('count').value;
+  $('avail').innerHTML=p?`Подходит вопросов: <b>${p}</b>`+(c>p?` — будет ${p}`:''):'<span class="warn">В этом диапазоне нет подходящих вопросов</span>';
+  $('go').disabled=!p;
+  for(const b of $('counts').children)b.classList.toggle('on',+b.dataset.v===c||(b.dataset.v==='all'&&c>=p&&p>0&&![10,20,50,100].includes(c)));
+  for(const b of $('ranges').children){const[a,z]=b.dataset.v.split('-').map(Number);b.classList.toggle('on',+$('from').value===a&&+$('to').value===z)}
+  save(KP,{f:$('from').value,t:$('to').value,c:$('count').value,s:$('shuf').checked,so:$('shufo').checked});
+}
+function renderSetup(){
+  const done=Object.keys(stats).length,right=Object.values(stats).filter(s=>s[2]===1).length;
+  let r=0,w=0;for(const s of Object.values(stats)){r+=s[0];w+=s[1]}
+  $('kDone').textContent=done;$('kDoneL').textContent=`из ${Q.length} пройдено`;
+  $('kRight').textContent=right;$('kAcc').textContent=r+w?Math.round(r/(r+w)*100)+'%':'—';
+  $('map').innerHTML=Q.map(q=>{const s=stats[q.n];return `<i class="${s?(s[2]?'r':'w'):''}" title="№${q.n}"></i>`}).join('');
+  $('histWrap').hidden=!hist.length;
+  $('hist').innerHTML=hist.slice(0,8).map(h=>`<li><span>${esc(h.d)} · №${h.f}–${h.t}</span><span>${h.r}/${h.n} (${Math.round(h.r/h.n*100)}%)</span></li>`).join('');
+  const sr=load(KR,null);
+  $('resume').hidden=!sr;
+  if(sr)$('resumeTxt').textContent=`Вопрос ${sr.i+1} из ${sr.ids.length}, правильных ${sr.ans.filter(a=>a.ok).length}`;
+  updAvail();show('setup');
+}
+function initSetup(){
+  const p=load(KP,{});
+  $('from').value=p.f||minN;$('to').value=p.t||maxN;$('count').value=p.c||20;
+  if(p.s!==undefined)$('shuf').checked=p.s;if(p.so!==undefined)$('shufo').checked=p.so;
+  const rg=[[minN,maxN]];for(let a=1;a<=maxN;a+=100)rg.push([a,Math.min(a+99,maxN)]);
+  $('ranges').innerHTML=rg.map(([a,z],i)=>`<button class="chip" data-v="${a}-${z}">${i?a+'–'+z:'Все'}</button>`).join('');
+  $('ranges').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const[a,z]=b.dataset.v.split('-');$('from').value=a;$('to').value=z;updAvail()};
+  $('counts').innerHTML=[10,20,50,100].map(v=>`<button class="chip" data-v="${v}">${v}</button>`).join('')+'<button class="chip" data-v="all">Все</button>';
+  $('counts').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$('count').value=b.dataset.v==='all'?pool().length:b.dataset.v;updAvail()};
+  for(const id of['from','to','count'])$(id).oninput=updAvail;
+  for(const id of['onlyBad','shuf','shufo'])$(id).onchange=updAvail;
+  $('go').onclick=()=>{
+    let p=pool();if(!p.length)return;
+    if($('shuf').checked)shuffle(p);
+    const c=Math.max(1,Math.min(+$('count').value||p.length,p.length));
+    let f=+$('from').value||minN,t=+$('to').value||maxN;if(f>t)[f,t]=[t,f];
+    start(p.slice(0,c).map(q=>q.n),f,t);
+  };
+  $('reset').onclick=()=>confirmBox('Сбросить статистику?','Вся история ответов и карта вопросов очистятся. Это нельзя отменить.',()=>{stats={};hist=[];save(KS,stats);save(KH,hist);renderSetup()});
+  $('resumeGo').onclick=()=>{run=load(KR,null);if(run){show('quiz');renderQ()}};
+  $('resumeDrop').onclick=()=>{try{localStorage.removeItem(KR)}catch(e){}renderSetup()};
+}
+
+/* ---------- quiz ---------- */
+function start(ids,f,t){
+  const so=$('shufo').checked;
+  run={ids,f,t,i:0,ans:[],ord:ids.map(n=>{const o=byN[n].o.map((_,k)=>k);return so?shuffle(o):o}),picked:null};
+  save(KR,run);show('quiz');renderQ();
+}
+function renderQ(){
+  const q=byN[run.ids[run.i]],ord=run.ord[run.i],multi=q.a.length>1;
+  const done=run.ans.length,right=run.ans.filter(a=>a.ok).length;
+  $('qpos').textContent=`Вопрос ${run.i+1} из ${run.ids.length}`;
+  $('qscore').textContent=`✓ ${right} · ✗ ${done-right}`;
+  $('qprog').style.width=(done/run.ids.length*100)+'%';
+  $('qn').textContent=`№ ${q.n}`;$('qt').textContent=q.q;$('qm').hidden=!multi;
+  const answered=run.ans[run.i];
+  run.sel=answered?answered.sel:[];
+  $('opts').innerHTML=ord.map((k,i)=>`<button class="opt" data-k="${k}"><span class="k">${L[i]}</span><span>${esc(q.o[k])}</span></button>`).join('');
+  $('verdict').hidden=true;
+  if(answered)reveal();
+  else{$('next').hidden=!multi;$('next').textContent='Проверить';$('next').disabled=true}
+}
+$('opts').onclick=e=>{
+  const b=e.target.closest('.opt');if(!b||b.disabled)return;
+  const q=byN[run.ids[run.i]],k=+b.dataset.k;
+  if(q.a.length>1){
+    run.sel=run.sel.includes(k)?run.sel.filter(x=>x!==k):[...run.sel,k];
+    b.classList.toggle('sel');$('next').disabled=!run.sel.length;
+  }else{run.sel=[k];answer()}
+};
+function answer(){
+  const n=run.ids[run.i],q=byN[n];
+  const ok=run.sel.length===q.a.length&&run.sel.every(k=>q.a.includes(k));
+  run.ans[run.i]={n,sel:run.sel,ok};
+  const s=stats[n]||[0,0,0];s[ok?0:1]++;s[2]=ok?1:0;stats[n]=s;
+  save(KS,stats);save(KR,run);reveal();
+  const done=run.ans.filter(Boolean).length,right=run.ans.filter(a=>a&&a.ok).length;
+  $('qscore').textContent=`✓ ${right} · ✗ ${done-right}`;$('qprog').style.width=(done/run.ids.length*100)+'%';
+}
+function reveal(){
+  const q=byN[run.ids[run.i]],a=run.ans[run.i];
+  for(const b of $('opts').children){const k=+b.dataset.k;b.disabled=true;b.classList.remove('sel');
+    if(q.a.includes(k))b.classList.add('ok');else if(a.sel.includes(k))b.classList.add('no')}
+  const v=$('verdict');v.hidden=false;v.className='verdict '+(a.ok?'ok':'no');
+  v.textContent=a.ok?'Верно!':(q.a.length>1?'Неверно. Правильные ответы отмечены зелёным':'Неверно. Правильный ответ отмечен зелёным');
+  $('next').hidden=false;$('next').disabled=false;
+  $('next').textContent=run.i+1<run.ids.length?'Следующий вопрос →':'Посмотреть результат';
+  if(innerWidth<700)$('next').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+$('next').onclick=()=>{
+  if(!run.ans[run.i]){answer();return}
+  if(run.i+1<run.ids.length){run.i++;save(KR,run);renderQ();window.scrollTo(0,0)}else finish();
+};
+$('stop').onclick=()=>{const d=run.ans.filter(Boolean).length;
+  confirmBox('Завершить тест?',d?`Отвечено ${d} из ${run.ids.length}. Покажу результат по отвеченным.`:'Ты ещё не ответила ни на один вопрос.',()=>d?finish():(dropRun(),renderSetup()))};
+function dropRun(){run=null;try{localStorage.removeItem(KR)}catch(e){}}
+
+/* ---------- result ---------- */
+function finish(){
+  const ans=run.ans.filter(Boolean),r=ans.filter(a=>a.ok).length,n=ans.length,pct=Math.round(r/n*100);
+  const d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  hist.unshift({d:ds,f:run.f,t:run.t,r,n});hist=hist.slice(0,30);save(KH,hist);
+  $('rPct').textContent=pct+'%';$('rPct').style.color=pct>=70?'var(--ok)':pct>=50?'var(--acc)':'var(--bad)';
+  $('rMeter').style.width=pct+'%';
+  $('rTxt').textContent=`Правильно ${r} из ${n} ${plural(n,'вопроса','вопросов','вопросов')}`+(n<run.ids.length?` (тест завершён досрочно, всего было ${run.ids.length})`:'');
+  const bad=ans.filter(a=>!a.ok);
+  $('rMistH').textContent=bad.length?`Ошибки (${bad.length})`:'Ошибок нет 🎉';
+  $('rMist').innerHTML=bad.map(a=>{const q=byN[a.n];return `<div class="mist"><p class="qnum" style="margin:0 0 4px">№ ${q.n}</p><p><b>${esc(q.q)}</b></p>
+    <p class="y">Твой ответ: ${a.sel.map(k=>esc(q.o[k])).join('; ')}</p><p class="c">Правильно: ${q.a.map(k=>esc(q.o[k])).join('; ')}</p></div>`}).join('');
+  $('retry').hidden=!bad.length;
+  const f=run.f,t=run.t;
+  $('retry').onclick=()=>start(bad.map(a=>a.n),f,t);
+  dropRun();
+  show('result');
+}
+$('home').onclick=renderSetup;
+
+/* ---------- load ---------- */
+fetch('questions.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  Q=d;for(const q of Q)byN[q.n]=q;minN=Q[0].n;maxN=Q[Q.length-1].n;
+  $('sub').textContent=`${Q.length} ${plural(Q.length,'вопрос','вопроса','вопросов')} · выбери диапазон и количество`;
+  initSetup();renderSetup();
+}).catch(e=>{$('sub').textContent='Не удалось загрузить вопросы ('+e.message+'). Обнови страницу.'});
+}
+</script>
+</body>
+</html>
